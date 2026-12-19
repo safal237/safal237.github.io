@@ -2,893 +2,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Safal Siwakoti - BIT Student and Aspiring Network Engineer. Explore my skills, education, projects and portfolio.">
-<title>Safal Siwakoti | Personal Portfolio</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-:root {
-    --bg: #081426;
-    --card: #101f35;
-    --blue: #3b82f6;
-    --light-blue: #60a5fa;
-    --text: #f1f5f9;
-    --muted: #a8b6ca;
-    --border: #263b57;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-
-/* NAVIGATION */
-
-header {
-    background: rgba(8, 20, 38, 0.97);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid var(--border);
-}
-
-nav {
-    min-height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--light-blue);
-}
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-    list-style: none;
-}
-
-.nav-links a {
-    color: var(--muted);
-    transition: 0.3s;
-}
-
-.nav-links a:hover {
-    color: var(--light-blue);
-}
-
-.menu-toggle {
-    display: none;
-    font-size: 27px;
-    background: none;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-/* COMMON SECTIONS */
-
-section {
-    padding: 85px 0;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.section-subtitle {
-    text-align: center;
-    color: var(--muted);
-    margin-bottom: 40px;
-}
-
-/* HOME */
-
-.home {
-    min-height: 590px;
-    display: flex;
-    align-items: center;
-}
-
-.home-content {
-    max-width: 750px;
-}
-
-.home h1 {
-    font-size: clamp(38px, 6vw, 58px);
-    line-height: 1.2;
-    margin-bottom: 15px;
-}
-
-.home h1 span {
-    color: var(--light-blue);
-}
-
-.home h2 {
-    color: var(--light-blue);
-    font-size: 24px;
-    margin-bottom: 20px;
-}
-
-.home p {
-    color: var(--muted);
-    font-size: 17px;
-    max-width: 650px;
-    margin-bottom: 28px;
-}
-
-.btn {
-    display: inline-block;
-    background: var(--blue);
-    color: white;
-    padding: 12px 25px;
-    border-radius: 7px;
-    margin: 5px 8px 5px 0;
-    border: 1px solid var(--blue);
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.btn:hover {
-    background: transparent;
-    color: var(--light-blue);
-}
-
-.btn-outline {
-    background: transparent;
-    border-color: var(--light-blue);
-    color: var(--light-blue);
-}
-
-/* ABOUT */
-
-.about-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 35px;
-}
-
-.about-box p {
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.about-details {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.about-details div {
-    background: #142641;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-.about-details strong {
-    color: var(--light-blue);
-}
-
-/* SKILLS */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.skill-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 25px 15px;
-    border-radius: 10px;
-    text-align: center;
-    transition: 0.3s;
-}
-
-.skill-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--blue);
-}
-
-.skill-card h3 {
-    font-size: 17px;
-    color: var(--light-blue);
-}
-
-/* PROJECTS */
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.project-card {
-    background: var(--card);
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.project-card h3 {
-    color: var(--light-blue);
-    margin-bottom: 12px;
-}
-
-.project-card p {
-    color: var(--muted);
-}
-
-.project-tag {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 5px 12px;
-    background: #18385d;
-    color: #93c5fd;
-    border-radius: 20px;
-    font-size: 12px;
-}
-
-/* EDUCATION */
-
-.education-container {
-    max-width: 850px;
-    margin: auto;
-    display: grid;
-    gap: 22px;
-}
-
-.education-card {
-    display: flex;
-    gap: 22px;
-    padding: 27px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    transition: 0.3s;
-}
-
-.education-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--blue);
-}
-
-.education-icon {
-    font-size: 32px;
-    min-width: 45px;
-}
-
-.education-content h3 {
-    font-size: 19px;
-    margin: 12px 0 5px;
-}
-
-.education-content h4 {
-    color: var(--light-blue);
-    margin-bottom: 10px;
-}
-
-.education-content p {
-    color: var(--muted);
-}
-
-.education-status {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.ongoing {
-    background: #173b64;
-    color: #93c5fd;
-}
-
-.completed {
-    background: #183e36;
-    color: #75ddb3;
-}
-
-/* CV */
-
-.cv-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    text-align: center;
-    padding: 40px 25px;
-}
-
-.cv-box p {
-    color: var(--muted);
-    margin: 15px 0 25px;
-}
-
-/* CONTACT */
-
-.contact-box {
-    max-width: 700px;
-    margin: auto;
-    background: var(--card);
-    padding: 30px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-}
-
-.contact-item {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
-.contact-item:last-child {
-    border-bottom: none;
-}
-
-.contact-item strong {
-    color: var(--light-blue);
-    display: inline-block;
-    min-width: 100px;
-}
-
-.contact-item a:hover {
-    color: var(--light-blue);
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #050e1b;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-}
-
-footer span {
-    color: var(--light-blue);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 800px) {
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: #0d1c31;
-        flex-direction: column;
-        gap: 0;
-        padding: 10px 5%;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links li a {
-        display: block;
-        padding: 12px;
-    }
-
-    .home {
-        min-height: 500px;
-    }
-
-    .home h2 {
-        font-size: 20px;
-    }
-
-    .about-details,
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .education-card {
-        gap: 12px;
-        padding: 20px;
-    }
-
-    .education-icon {
-        font-size: 25px;
-        min-width: 30px;
-    }
-
-    .section-title {
-        font-size: 27px;
-    }
-}
-
-@media (max-width: 400px) {
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Safal Siwakoti - BIT Student and Aspiring Network Engineer. Explore my skills, education, and networking projects.">
+    <title>Safal Siwakoti | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c32;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #263650;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 75px 10%;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero .intro {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 12px 0;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 20px 0;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 8px 8px 8px 0;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #38bdf8;
+            margin-bottom: 25px;
+        }
+
+        .about-text {
+            max-width: 850px;
+            color: #cbd5e1;
+        }
+
+        .skills-grid,
+        .projects-grid,
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card,
+        .project-card,
+        .education-card {
+            background: #162238;
+            padding: 23px;
+            border: 1px solid #263650;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover,
+        .project-card:hover,
+        .education-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .skill-card h3,
+        .project-card h3,
+        .education-card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .project-card p,
+        .education-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #203752;
+            color: #7dd3fc;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin: 12px 5px 0 0;
+        }
+
+        .education-card .year {
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .contact-info a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111c32;
+            color: #94a3b8;
+            border-top: 1px solid #263650;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #111c32;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header>
-    <nav class="container">
-        <a href="#home" class="logo">Safal Siwakoti</a>
+    <div class="logo">Safal Siwakoti</div>
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false">
-            ☰
-        </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        ☰
+    </button>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#cv">CV</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
     </nav>
 </header>
 
-<!-- HOME -->
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+    <p class="intro">Hello, welcome to my portfolio!</p>
 
-<section class="home" id="home">
-    <div class="container">
-        <div class="home-content">
+    <h1>I'm Safal Siwakoti</h1>
 
-            <h1>Hello, I'm <span>Safal Siwakoti</span></h1>
+    <h2>BIT Student | Aspiring Network Engineer</h2>
 
-            <h2>BIT Student | Aspiring Network Engineer</h2>
+    <p>
+        I am an Information Technology student interested in computer
+        networking, technology, and software development. I am continuously
+        improving my technical knowledge through academic learning and
+        practical networking labs.
+    </p>
 
-            <p>
-                Welcome to my personal portfolio. I am an aspiring
-                Network Engineer and Bachelor of Information Technology
-                student at Nilai University. I am passionate about
-                computer networking, technology, Linux systems and
-                developing my technical knowledge.
-            </p>
-
-            <a href="#about" class="btn">Discover More</a>
-
-            <a href="CV.pdf" class="btn btn-outline" download>
-                Download My CV
-            </a>
-
-        </div>
+    <div>
+        <a href="#about" class="btn">About Me</a>
+        <a href="#contact" class="btn">Contact Me</a>
     </div>
 </section>
 
-<!-- ABOUT -->
-
+<!-- ABOUT SECTION -->
 <section id="about">
-    <div class="container">
+    <h2 class="section-title">About Me</h2>
 
-        <h2 class="section-title">About Me</h2>
-
-        <p class="section-subtitle">
-            Get to know me and my interests.
+    <div class="about-text">
+        <p>
+            I am Safal Siwakoti, currently pursuing a Bachelor of Information
+            Technology (BIT) at Nilai University. I have a strong interest
+            in computer networking, Linux, operating systems, and information
+            technology.
         </p>
 
-        <div class="about-box">
+        <br>
 
-            <p>
-                My name is Safal Siwakoti. I am currently pursuing
-                a Bachelor of Information Technology (BIT) at
-                Nilai University.
-            </p>
+        <p>
+            I am developing practical networking skills by performing
+            hands-on networking labs using Cisco Packet Tracer. Through
+            these labs, I am learning about network design, IP addressing,
+            subnetting, router and switch configuration, and network
+            troubleshooting.
+        </p>
 
-            <p>
-                I have a strong interest in computer networking,
-                information technology, Linux and computer systems.
-                I enjoy learning how computer networks operate,
-                how devices communicate and how technology supports
-                modern communication.
-            </p>
+        <br>
 
-            <p>
-                I am continuously working on improving my technical
-                knowledge and practical skills in networking,
-                programming, database management and operating systems.
-            </p>
-
-            <p>
-                My long-term career goal is to become a skilled
-                Network Engineer and build a professional career
-                in the IT industry.
-            </p>
-
-            <div class="about-details">
-
-                <div>
-                    <strong>Name:</strong><br>
-                    Safal Siwakoti
-                </div>
-
-                <div>
-                    <strong>Education:</strong><br>
-                    Bachelor of Information Technology
-                </div>
-
-                <div>
-                    <strong>University:</strong><br>
-                    Nilai University
-                </div>
-
-                <div>
-                    <strong>Career Goal:</strong><br>
-                    Network Engineer
-                </div>
-
-            </div>
-
-        </div>
+        <p>
+            My career goal is to become a Network Engineer and continue
+            developing my technical skills through practical experience
+            and continuous learning.
+        </p>
     </div>
 </section>
 
-<!-- SKILLS -->
-
+<!-- SKILLS SECTION -->
 <section id="skills">
-    <div class="container">
+    <h2 class="section-title">My Skills</h2>
 
-        <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
 
-        <p class="section-subtitle">
-            Technical knowledge and areas I am developing.
-        </p>
-
-        <div class="skills-grid">
-
-            <div class="skill-card">
-                <h3>HTML</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>CSS</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>JavaScript</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>Computer Networking</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>Linux</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>MySQL</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>Operating Systems</h3>
-            </div>
-
-            <div class="skill-card">
-                <h3>Computer Hardware</h3>
-            </div>
-
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Basic knowledge of web page structure.</p>
         </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Styling and designing responsive web pages.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Learning interactive web development.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Computer Networking</h3>
+            <p>Understanding networking concepts and configurations.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Cisco Packet Tracer</h3>
+            <p>Practising virtual network design and configuration.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Linux</h3>
+            <p>Learning Linux commands and operating system concepts.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>MySQL</h3>
+            <p>Basic database management and SQL queries.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Computer Hardware</h3>
+            <p>Knowledge of computer components and hardware basics.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Operating Systems</h3>
+            <p>Understanding operating system fundamentals.</p>
+        </div>
+
     </div>
 </section>
 
-<!-- PROJECTS -->
-
+<!-- PROJECTS SECTION -->
 <section id="projects">
-    <div class="container">
+    <h2 class="section-title">Projects & Practical Learning</h2>
 
-        <h2 class="section-title">My Projects</h2>
+    <div class="projects-grid">
 
-        <p class="section-subtitle">
-            Some areas of my technical learning and development.
-        </p>
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-
-                <h3>Personal Portfolio Website</h3>
-
-                <p>
-                    A responsive personal portfolio website developed
-                    using HTML, CSS and JavaScript to present my
-                    education, technical skills, career goals and
-                    contact information.
-                </p>
-
-                <span class="project-tag">
-                    HTML · CSS · JavaScript
-                </span>
-
-            </div>
-
-            <div class="project-card">
-
-                <h3>Computer Networking Studies</h3>
-
-                <p>
-                    Developing knowledge of networking concepts,
-                    network communication, computer systems and
-                    the fundamentals of network infrastructure
-                    as part of my technical learning.
-                </p>
-
-                <span class="project-tag">
-                    Networking · IT
-                </span>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- EDUCATION -->
-
-<section id="education">
-    <div class="container">
-
-        <h2 class="section-title">My Education</h2>
-
-        <p class="section-subtitle">
-            My academic journey and educational achievements.
-        </p>
-
-        <div class="education-container">
-
-            <!-- BACHELOR -->
-
-            <div class="education-card">
-
-                <div class="education-icon">🎓</div>
-
-                <div class="education-content">
-
-                    <span class="education-status ongoing">
-                        Currently Studying
-                    </span>
-
-                    <h3>
-                        Bachelor of Information Technology (BIT)
-                    </h3>
-
-                    <h4>Nilai University</h4>
-
-                    <p>
-                        Currently pursuing my Bachelor's degree in
-                        Information Technology. Developing knowledge
-                        and practical skills in computer networking,
-                        programming, databases, operating systems
-                        and computer systems.
-                    </p>
-
-                </div>
-            </div>
-
-            <!-- PLUS TWO -->
-
-            <div class="education-card">
-
-                <div class="education-icon">📚</div>
-
-                <div class="education-content">
-
-                    <span class="education-status completed">
-                        Completed
-                    </span>
-
-                    <h3>Higher Secondary Education (+2)</h3>
-
-                    <h4>GPA: 3.40</h4>
-
-                    <p>
-                        Successfully completed my higher secondary
-                        education, building a foundation for further
-                        studies in Information Technology.
-                    </p>
-
-                </div>
-            </div>
-
-            <!-- SEE -->
-
-            <div class="education-card">
-
-                <div class="education-icon">🏫</div>
-
-                <div class="education-content">
-
-                    <span class="education-status completed">
-                        Completed · 2079 BS
-                    </span>
-
-                    <h3>
-                        Secondary Education Examination (SEE)
-                    </h3>
-
-                    <h4>GPA: 3.65</h4>
-
-                    <p>
-                        Successfully completed my Secondary Education
-                        Examination in 2079 BS with a GPA of 3.65.
-                    </p>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- CV -->
-
-<section id="cv">
-    <div class="container">
-
-        <h2 class="section-title">My CV</h2>
-
-        <p class="section-subtitle">
-            Learn more about my academic background and skills.
-        </p>
-
-        <div class="cv-box">
-
-            <h3>Curriculum Vitae</h3>
+        <div class="project-card">
+            <h3>Personal Portfolio Website</h3>
 
             <p>
-                Download my CV to explore my educational background,
-                technical skills and personal information.
+                Developed a personal portfolio website using HTML and CSS
+                to showcase my education, technical skills, interests,
+                and contact information. Hosted using GitHub Pages.
             </p>
 
-            <a href="CV.pdf" class="btn" download>
-                Download My CV
-            </a>
-
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">GitHub Pages</span>
         </div>
+
+        <div class="project-card">
+            <h3>Cisco Packet Tracer Networking Labs</h3>
+
+            <p>
+                Performing practical computer networking labs using
+                Cisco Packet Tracer. Practising network topology design,
+                IP addressing, subnetting, router and switch configuration,
+                and basic network troubleshooting.
+            </p>
+
+            <span class="tag">Cisco Packet Tracer</span>
+            <span class="tag">Networking</span>
+            <span class="tag">IP Addressing</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Computer Networking Studies</h3>
+
+            <p>
+                Developing knowledge of networking fundamentals,
+                network devices, communication protocols, and
+                network infrastructure through academic study
+                and practical exercises.
+            </p>
+
+            <span class="tag">Networking</span>
+            <span class="tag">Network Fundamentals</span>
+        </div>
+
     </div>
 </section>
 
-<!-- CONTACT -->
+<!-- EDUCATION SECTION -->
+<section id="education">
+    <h2 class="section-title">Education</h2>
 
-<section id="contact">
-    <div class="container">
+    <div class="education-grid">
 
-        <h2 class="section-title">Contact Me</h2>
+        <div class="education-card">
+            <h3>Bachelor of Information Technology (BIT)</h3>
 
-        <p class="section-subtitle">
-            Feel free to get in touch with me.
-        </p>
+            <p class="year">Currently Ongoing</p>
 
-        <div class="contact-box">
+            <p>
+                Nilai University
+            </p>
 
-            <div class="contact-item">
-                <strong>Name:</strong>
-                Safal Siwakoti
-            </div>
-
-            <div class="contact-item">
-                <strong>Email:</strong>
-                <a href="mailto:safalsiwakoti9@gmail.com">
-                    safalsiwakoti9@gmail.com
-                </a>
-            </div>
-
-            <div class="contact-item">
-                <strong>Phone:</strong>
-                <a href="tel:9749708225">
-                    9749708225
-                </a>
-            </div>
-
-            <div class="contact-item">
-                <strong>GitHub:</strong>
-                <a href="https://github.com/safal237"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    github.com/safal237
-                </a>
-            </div>
-
+            <p>
+                Currently pursuing a Bachelor's degree in Information
+                Technology with an interest in computer networking
+                and related technologies.
+            </p>
         </div>
+
+        <div class="education-card">
+            <h3>Higher Secondary Education (+2)</h3>
+
+            <p class="year">Completed</p>
+
+            <p>
+                GPA: <strong>3.40</strong>
+            </p>
+
+            <p>
+                Successfully completed higher secondary education.
+            </p>
+        </div>
+
+        <div class="education-card">
+            <h3>Secondary Education Examination (SEE)</h3>
+
+            <p class="year">Completed in 2079 BS</p>
+
+            <p>
+                GPA: <strong>3.65</strong>
+            </p>
+
+            <p>
+                Successfully completed secondary-level education.
+            </p>
+        </div>
+
     </div>
+</section>
+
+<!-- CV SECTION -->
+<section id="cv">
+    <h2 class="section-title">My CV</h2>
+
+    <p class="about-text">
+        Interested in learning more about my education, skills,
+        and background? You can view or download my CV below.
+    </p>
+
+    <br>
+
+    <a href="CV.pdf" class="btn" target="_blank">
+        View My CV
+    </a>
+
+    <a href="CV.pdf" class="btn" download>
+        Download CV
+    </a>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <p class="contact-info">
+        Email:
+        <a href="mailto:safalsiwakoti9@gmail.com">
+            safalsiwakoti9@gmail.com
+        </a>
+    </p>
+
+    <p class="contact-info">
+        Phone: 9749708225
+    </p>
+
+    <p class="contact-info">
+        GitHub:
+        <a href="https://github.com/safal237" target="_blank">
+            github.com/safal237
+        </a>
+    </p>
 </section>
 
 <!-- FOOTER -->
-
 <footer>
     <p>
-        © <span id="year"></span> Safal Siwakoti.
+        &copy; <span id="year"></span> Safal Siwakoti.
         All Rights Reserved.
     </p>
-    <p>Designed and developed by <span>Safal Siwakoti</span></p>
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
+    // Mobile navigation menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navbar = document.getElementById("navbar");
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function() {
-
-    navLinks.classList.toggle("active");
-
-    const isOpen = navLinks.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
+    menuBtn.addEventListener("click", function () {
+        navbar.classList.toggle("active");
     });
 
-});
+    // Close menu after clicking a navigation link
+    document.querySelectorAll("#navbar a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navbar.classList.remove("active");
+        });
+    });
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
+    // Automatically update footer year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 </script>
 
 </body>
